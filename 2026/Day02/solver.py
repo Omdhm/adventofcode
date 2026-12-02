@@ -22,21 +22,6 @@ mapper = {"r":0, "o":1, "y":2, "g":3, "b":4, "v":5 }
 start = 0
 distance=0
 
-for char in program:
-    waypoint = mapper[char]
-    diff = waypoint - start
-    if diff <= 0:
-        walk = diff + 6
-    else:
-        walk = diff
-    distance+=walk
-    start = waypoint
-
-print(f"we walked {distance}")
-
-# dummy sol part 2
-c = collections.Counter(list(program))
-
 def walking(start, v):
     diff = v - start
     if diff <= 0:
@@ -44,6 +29,17 @@ def walking(start, v):
     else:
         walk = diff
     return walk
+
+for char in program:
+    waypoint = mapper[char]
+    walk=walking(start, waypoint)
+    distance+=walk
+    start = waypoint
+
+print(f"we walked {distance}")
+
+# dummy sol part 2
+c = collections.Counter(list(program))
 
 def candidates_waypoint(start, keys):
     candidates = {"r":0, "o":1, "y":2, "g":3, "b":4, "v":5 }
